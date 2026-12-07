@@ -57,8 +57,8 @@ Return ONLY a valid JSON object — no markdown, no explanation, nothing else:
         'anthropic-version': '2023-06-01'
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-5-5',
-        max_tokens: 5200, thinking: { type: 'between_tools' }, output_config: { effort: 'low' },
+        model: 'claude-opus-5-5',
+        max_tokens: 12000, output_config: { effort: 'low' },
         messages: [{ role: 'user', content: prompt }]
       })
     });

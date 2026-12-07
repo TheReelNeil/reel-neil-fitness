@@ -43,8 +43,8 @@ Return ONLY a valid JSON array of exactly 4 exercise IDs with a short reason for
         'anthropic-version': '2023-06-01'
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-5-5',
-        max_tokens: 700, thinking: { type: 'between_tools' }, output_config: { effort: 'low' },
+        model: 'claude-opus-5-5',
+        max_tokens: 2000, output_config: { effort: 'low' },
         messages: [{ role: 'user', content: prompt }]
       })
     });

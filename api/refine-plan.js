@@ -46,7 +46,7 @@ Return ONLY a valid JSON object with the same structure — no markdown, no expl
     const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: 5200, thinking: { type: 'between_tools' }, output_config: { effort: 'low' }, messages: [{ role: 'user', content: prompt }] })
+      body: JSON.stringify({ model: 'claude-opus-5-5', max_tokens: 12000, output_config: { effort: 'low' }, messages: [{ role: 'user', content: prompt }] })
     });
     const data = await response.json();
     if (data.error) return res.status(500).json({ error: data.error.message });
