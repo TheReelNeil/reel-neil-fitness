@@ -35,7 +35,7 @@ Return just the summary text, nothing else.`;
     const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/JSON', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: 'claude-opus-5-5', max_tokens: 1500, output_config: { effort: 'low' }, messages: [{ role: 'user', content: prompt }] })
+      body: JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: 400, thinking: { type: 'between_tools' }, output_config: { effort: 'low' }, messages: [{ role: 'user', content: prompt }] })
     });
     const data = await response.json();
     if (data.error) return res.status(500).json({ error: data.error.message });
