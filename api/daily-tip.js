@@ -68,12 +68,12 @@ Return just the message, nothing else.`;
     const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/JSON', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: 'claude-sonnet-4-5', max_tokens: 200, messages: [{ role: 'user', content: prompt }] })
+      body: JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: 300, thinking: { type: 'between_tools' }, output_config: { effort: 'low' }, messages: [{ role: 'user', content: prompt }] })
     });
     const data = await response.json();
     if (data.error) return res.status(500).json({ error: data.error.message });
     if (!data.content?.[0]) return res.status(500).json({ error: 'No response' });
-    return res.status(200).json({ tip: data.content[0].text.trim() });
+    return res.status(200).json({ tip: data.content.filter(b => b.type === 'text').map(b => b.text).join('').trim() });
   } catch (err) {
     return res.status(500).json({ error: err.message });
   }

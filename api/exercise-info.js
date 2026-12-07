@@ -35,8 +35,8 @@ Return ONLY a valid JSON object — no markdown, no explanation:
         'anthropic-version': '2023-06-01'
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-5',
-        max_tokens: 800,
+        model: 'claude-sonnet-5-5',
+        max_tokens: 1100, thinking: { type: 'between_tools' }, output_config: { effort: 'low' },
         messages: [{ role: 'user', content: prompt }]
       })
     });
@@ -51,7 +51,7 @@ Return ONLY a valid JSON object — no markdown, no explanation:
       return res.status(500).json({ error: 'No response from AI' });
     }
 
-    const text = data.content[0].text.trim();
+    const text = data.content.filter(b => b.type === 'text').map(b => b.text).join('').trim();
     const cleaned = text.replace(/^```json\n?/, '').replace(/\n?```$/, '').trim();
     const info = JSON.parse(cleaned);
     return res.status(200).json({ info });
